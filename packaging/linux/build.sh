@@ -11,6 +11,7 @@ trap 'rm -rf "$stage"' EXIT
 dotnet publish "$root/src/Frost.Linux" -c Release -r linux-x64 --self-contained \
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none \
   -o "$stage/$name/app"
+cp "$root/assets/manager.png" "$stage/$name/app/manager.png"
 cp "$here/install.sh" "$here/uninstall.sh" "$stage/$name/"
 chmod +x "$stage/$name/"*.sh
 mkdir -p "$root/dist"

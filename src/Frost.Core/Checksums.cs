@@ -46,7 +46,7 @@ public static class EmptyFolders
         bool content = false;
         try
         {
-            foreach (var e in new DirectoryInfo(dir).EnumerateFileSystemInfos("*", new EnumerationOptions { AttributesToSkip = 0 }))
+            foreach (var e in new DirectoryInfo(dir).EnumerateFileSystemInfos("*", new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = false }))
             {
                 if (e is DirectoryInfo && (e.Attributes & FileAttributes.ReparsePoint) == 0)
                 { if (Scan(e.FullName, result, ct)) content = true; else emptyKids.Add(e.FullName); }

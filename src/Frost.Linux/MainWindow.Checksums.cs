@@ -30,13 +30,23 @@ public partial class MainWindow
     {
         var t = ActiveTab;
         if (t == null) return;
+        var root = t.Path;
         List<string> found;
-        try { found = await Task.Run(() => EmptyFolders.Find(t.Path, CancellationToken.None)); }
+        try { found = await Task.Run(() => EmptyFolders.Find(root, CancellationToken.None)); }
         catch (Exception ex) { Notify("Couldn't scan: " + ex.Message); return; }
+        if (ActiveTab != t || t.Path != root) return;
         if (found.Count == 0) { Notify("No empty folders in here"); return; }
-        var list = string.Join("\n", found.Take(8).Select(p => "  " + Path.GetRelativePath(t.Path, p)));
+        var list = string.Join("\n", found.Take(8).Select(p => "  " + Path.GetRelativePath(root, p)));
         if (found.Count > 8) list += $"\n  … and {found.Count - 8} more";
         if ((await Dialogs.Ask(this, "Clean up empty folders", $"Move {found.Count} empty folder(s) to the trash?\n\n{list}", new[] { "Move to trash", "Cancel" })).Index != 0) return;
+        if (ActiveTab != t || t.Path != root) return;
+        var current = await Task.Run(() => Frost.Core.EmptyFolders.Find(root, CancellationToken.None));
+        if (ActiveTab != t || t.Path != root) return;
+        if (found.Except(current).Any())
+        {
+            Notify("Folders changed. Please scan again.");
+            return;
+        }
         if (await Task.Run(() => Platform.Trash(found))) _history.RecordRecycle(found.Where(x => !Directory.Exists(x)));
         else Notify("Couldn't move to the trash. Nothing was deleted.");
         _ = t.RefreshAsync();

@@ -6,7 +6,7 @@ namespace Frost.App;
 /// <summary>Checksums of one file (MD5/SHA-1/SHA-256, copy or compare) and "Clean up empty folders" (to the Recycle Bin, undoable).</summary>
 public partial class MainWindow
 {
-    private async void ShowChecksums()
+    private void ShowChecksums()
     {
         var sel = _vm.ActiveTab?.Selection.Select(i => i.FullPath).ToList() ?? new List<string>();
         if (sel.Count != 1 || !File.Exists(sel[0])) return;
@@ -33,13 +33,23 @@ public partial class MainWindow
     {
         var t = _vm.ActiveTab;
         if (t == null) return;
+        var root = t.Path;
         List<string> found;
-        try { found = await Task.Run(() => Frost.Core.EmptyFolders.Find(t.Path, CancellationToken.None)); }
+        try { found = await Task.Run(() => Frost.Core.EmptyFolders.Find(root, CancellationToken.None)); }
         catch (Exception ex) { _vm.Notify("Couldn't scan: " + ex.Message); return; }
+        if (_vm.ActiveTab != t || t.Path != root) return;
         if (found.Count == 0) { _vm.Notify("No empty folders in here"); return; }
-        var list = string.Join("\n", found.Take(8).Select(p => "  " + Path.GetRelativePath(t.Path, p)));
+        var list = string.Join("\n", found.Take(8).Select(p => "  " + Path.GetRelativePath(root, p)));
         if (found.Count > 8) list += $"\n  … and {found.Count - 8} more";
         if (DialogWindow.Show(this, "Clean up empty folders", $"Move {found.Count} empty folder(s) to the Recycle Bin?\n\n{list}", new[] { "Move to Recycle Bin", "Cancel" }, null, out _) != 0) return;
+        if (_vm.ActiveTab != t || t.Path != root) return;
+        var current = await Task.Run(() => Frost.Core.EmptyFolders.Find(root, CancellationToken.None));
+        if (_vm.ActiveTab != t || t.Path != root) return;
+        if (found.Except(current).Any())
+        {
+            _vm.Notify("Folders changed. Please scan again.");
+            return;
+        }
         try
         {
             Frost.Shell.ShellActions.Recycle(found, this);

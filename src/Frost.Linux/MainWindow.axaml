@@ -1,5 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Frost.Linux.MainWindow" Title="Frost" Width="1180" Height="740" MinWidth="720" MinHeight="420"
+        x:Class="Frost.Linux.MainWindow" Title="Frost" Icon="/manager.png" Width="1180" Height="740" MinWidth="720" MinHeight="420"
         Background="Transparent">
   <Border x:Name="Root">
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="10,6,10,6">

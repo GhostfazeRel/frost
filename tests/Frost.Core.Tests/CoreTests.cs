@@ -389,6 +389,7 @@ public class ChecksumAndEmptyFolderTests : IDisposable
         Assert.Equal("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", sha256);
         Assert.True(Checksums.Matches(" BA7816BF 8F01CFEA:414140DE5DAE2223B00361A396177A9CB410FF61F20015AD\n", sha256));
         Assert.False(Checksums.Matches("", sha256));
+        Assert.False(Checksums.Matches("0" + sha256[1..], sha256));
     }
 
     [Fact]
@@ -401,6 +402,33 @@ public class ChecksumAndEmptyFolderTests : IDisposable
         File.WriteAllText(Path.Combine(_d, "deep", "a", "b", "y"), "y");
         var found = EmptyFolders.Find(_d, CancellationToken.None).Select(p => Path.GetRelativePath(_d, p)).Order().ToList();
         Assert.Equal(new[] { "e1", Path.Combine("full", "inner") }, found);
+    }
+
+    [Fact]
+    public void RescanExcludesFolderThatGainedAFile()
+    {
+        var changed = Directory.CreateDirectory(Path.Combine(_d, "changed")).FullName;
+        var unchanged = Directory.CreateDirectory(Path.Combine(_d, "unchanged")).FullName;
+        var proposed = EmptyFolders.Find(_d, CancellationToken.None);
+        File.WriteAllText(Path.Combine(changed, "new.txt"), "keep");
+        var current = EmptyFolders.Find(_d, CancellationToken.None);
+        Assert.Equal(new[] { changed }, proposed.Except(current));
+        Assert.Equal(new[] { unchanged }, current);
+    }
+
+    [Fact]
+    public void UnreadableFoldersKeepTheirParentsOutOfCleanup()
+    {
+        if (OperatingSystem.IsWindows()) return;
+        var locked = Directory.CreateDirectory(Path.Combine(_d, "parent", "locked")).FullName;
+        File.WriteAllText(Path.Combine(locked, "data"), "keep");
+        var mode = File.GetUnixFileMode(locked);
+        try
+        {
+            File.SetUnixFileMode(locked, UnixFileMode.None);
+            Assert.Empty(EmptyFolders.Find(_d, CancellationToken.None));
+        }
+        finally { File.SetUnixFileMode(locked, mode); }
     }
 
     [Fact]
