@@ -14,8 +14,8 @@
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#3A8AB4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="AccentRimBrush" Color="#AA8AB4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextBrush" Color="#F2F5FA" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A9B1C2" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#7D8598" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C0C8D6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#9BA4B6" po:Freeze="True"/>
     <SolidColorBrush x:Key="HoverBrush" Color="#1FFFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="PressBrush" Color="#2EFFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="SelectedBrush" Color="#2E8AB4FF" po:Freeze="True"/>
@@ -26,7 +26,7 @@
     <SolidColorBrush x:Key="MenuBgBrush" Color="#F21E232C" po:Freeze="True"/>
     <SolidColorBrush x:Key="CardBgBrush" Color="#E61C212A" po:Freeze="True"/>
     <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WindowTintBrush" Color="#4D0C1016" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WindowTintBrush" Color="#1F0C1016" po:Freeze="True"/>
     <SolidColorBrush x:Key="CloseHoverBrush" Color="#E81123" po:Freeze="True"/>
 
     <LinearGradientBrush x:Key="RimBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
@@ -36,8 +36,8 @@
         <GradientStop Color="#34FFFFFF" Offset="1"/>
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="PanelFillBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
-        <GradientStop Color="#2CFFFFFF" Offset="0"/>
-        <GradientStop Color="#16FFFFFF" Offset="1"/>
+        <GradientStop Color="#10FFFFFF" Offset="0"/>
+        <GradientStop Color="#06FFFFFF" Offset="1"/>
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="FallbackBackgroundBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
         <GradientStop Color="#FF1B2233" Offset="0"/>
