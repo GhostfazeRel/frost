@@ -14,7 +14,7 @@ public partial class SetupWindow : Window
     {
         InitializeComponent();
         Closing += (_, e) => e.Cancel = _busy; // never quit halfway through copying Frost.exe
-        TitleText.Text = Title = $"Install Frost {Installer.Version}";
+        ShowUpdating(false);
         PathBox.Text = Installer.Dir;
         // Reinstall/update: show what is actually there now.
         DefaultCheck.IsChecked = DefaultFileManager.IsEnabled();
@@ -23,9 +23,22 @@ public partial class SetupWindow : Window
             StartMenuCheck.IsChecked = File.Exists(Installer.StartMenuLink);
             DesktopCheck.IsChecked = File.Exists(Installer.DesktopLink);
         }
+        if (!Installer.IsUpdate) return;
+        ShowUpdating(true);
+        Loaded += async (_, _) => await InstallAsync();
     }
 
-    private async void Install_Click(object sender, RoutedEventArgs e)
+    /// <summary>Updates keep the current options, so only the title and a short note show. If one fails, the full window comes back to retry.</summary>
+    private void ShowUpdating(bool updating)
+    {
+        TitleText.Text = Title = updating ? $"Updating Frost to {Installer.Version}\u2026" : $"Install Frost {Installer.Version}";
+        UpdatingText.Visibility = updating ? Visibility.Visible : Visibility.Collapsed;
+        Options.Visibility = updating ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private async void Install_Click(object sender, RoutedEventArgs e) => await InstallAsync();
+
+    private async Task InstallAsync()
     {
         IsEnabled = false; // also blocks Esc/Cancel while copying
         _busy = true;
@@ -40,6 +53,7 @@ public partial class SetupWindow : Window
             Mouse.OverrideCursor = null;
             IsEnabled = true;
             _busy = false;
+            ShowUpdating(false);
             DialogWindow.Show(this, "Couldn't install Frost", ex.Message, new[] { "OK" }, null, out _);
             return;
         }

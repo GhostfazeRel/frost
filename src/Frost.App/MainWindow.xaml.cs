@@ -118,7 +118,8 @@ public partial class MainWindow : Window
             if (choice != 0) return;
 
             string? file = null;
-            var error = DialogWindow.RunWithProgress(this, $"Downloading Frost {version}", "The installer starts when the download is done.",
+            var error = DialogWindow.RunWithProgress(this, $"Downloading Frost {version}",
+                File.Exists(Installer.Exe) ? "Frost then updates itself and reopens." : "The installer starts when the download is done.",
                 async (p, ct) => file = await Updater.DownloadAsync(u, p, ct));
             if (error is OperationCanceledException) return;
             if (error != null) { DialogWindow.Show(this, "Couldn't download the update", error.Message, new[] { "OK" }, null, out _); return; }

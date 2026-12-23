@@ -10,6 +10,8 @@
         <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.5" Color="Black"/></Border.Effect>
         <StackPanel>
             <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock x:Name="UpdatingText" Margin="0,10,0,0" Visibility="Collapsed" Text="Frost reopens in a moment." Foreground="{StaticResource TextSecondaryBrush}"/>
+            <StackPanel x:Name="Options">
             <TextBlock Margin="0,10,0,6" Text="Install to (just for you, no admin needed):" Foreground="{StaticResource TextSecondaryBrush}"/>
             <TextBox x:Name="PathBox" IsReadOnly="True" AutomationProperties.Name="Install folder"/>
             <CheckBox x:Name="StartMenuCheck" Margin="0,16,0,0" IsChecked="True" Content="Start menu shortcut"/>
@@ -23,6 +25,7 @@
                 <Button Content="Install" MinWidth="84" Style="{StaticResource AccentPill}" IsDefault="True" Click="Install_Click"/>
                 <Button Content="Run without installing" Margin="8,0,0,0" Style="{StaticResource PillButton}" Click="Run_Click"/>
                 <Button Content="Cancel" MinWidth="84" Margin="8,0,0,0" Style="{StaticResource PillButton}" IsCancel="True"/>
+            </StackPanel>
             </StackPanel>
         </StackPanel>
     </Border>

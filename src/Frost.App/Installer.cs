@@ -13,6 +13,8 @@ public static class Installer
     private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Frost";
     /// <summary>Set from <c>--wait-pid N</c>: the old Frost that started this update; Install waits for it to exit.</summary>
     public static int? WaitPid { get; set; }
+    /// <summary>Started by an installed Frost to update itself (only the updater passes --wait-pid): install without asking.</summary>
+    public static bool IsUpdate => WaitPid != null && File.Exists(Exe);
     public static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Frost.lnk");
     public static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Frost.lnk");
 
