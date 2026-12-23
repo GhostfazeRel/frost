@@ -1,5 +1,8 @@
 # Previous releases
 
+## 0.4.4
+Updates that install by themselves, readable names in the tool windows, and no files showing through "What's using space?". See the [release notes](release-0.4.4.md).
+
 ## 0.4.3
 Glass that stays see-through when Frost loses focus, and no more doubled window buttons. See the [release notes](release-0.4.3.md).
 

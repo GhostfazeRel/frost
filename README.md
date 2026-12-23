@@ -16,19 +16,18 @@ Frost is a file manager for Windows and Linux. Browse folders in tabs, compare t
 | Free up space | Open the **…** menu to find duplicates, locate large files or inspect disk usage. |
 | Find a command | Press **Ctrl+Shift+P** and type a few letters. |
 
-## New in 0.4.4
+## New in 0.4.5
 
-- Windows updates install by themselves: click **Download and install** and Frost reopens as the new version, with no setup questions.
-- Fixed black, unreadable names in **What's using space?**, **Find biggest files**, the command palette and **Go to folder** on Windows.
-- Files no longer show through behind **What's using space?** on Windows.
+- The Windows glass is clearer: much more of what's behind Frost shows through the window, sidebar and file area.
+- Grey text on Windows is a little lighter, so it stays readable on the clearer glass.
 
-[Release notes](docs/release-0.4.4.md)
- · [Tester checklist](docs/tester-checklist.md) · [Previous releases](docs/previous-releases.md)
+[Release notes](docs/release-0.4.5.md) · [Tester checklist]
+(docs/tester-checklist.md) · [Previous releases](docs/previous-releases.md)
 
-Full Windows 11 validation is still in progress. The examples below use 0.4.4. If the latest published release is older, substitute its version in the filenames and commands.
+Full Windows 11 validation is still in progress. The examples below use 0.4.5. If the latest published release is older, substitute its version in the filenames and commands.
 
 ## Windows
-Download `Frost-Setup-0.4.4.exe` from the [latest release](https://github.com/GhostfazeRel/frost/releases/latest) and run it.
+Download `Frost-Setup-0.4.5.exe` from the [latest release](https://github.com/GhostfazeRel/frost/releases/latest) and run it.
 It installs just for you into `%LocalAppData%\Programs\Frost` (no admin rights, no .NET needed), adds a Start menu shortcut
 and an entry in Settings > Apps. "Run without installing" starts Frost straight from the setup file.
 Requires Windows 10/11 x64 (the acrylic glass effect needs Windows 11).
@@ -47,10 +46,10 @@ To undo: "…" menu > "Restore Explorer as default", or uninstall Frost. Both re
 whatever another app (e.g. Files) had set before.
 
 ## Linux
-Download `Frost-Linux-0.4.4-x64.tar.gz` from the [latest release](https://github.com/GhostfazeRel/frost/releases/latest), then:
+Download `Frost-Linux-0.4.5-x64.tar.gz` from the [latest release](https://github.com/GhostfazeRel/frost/releases/latest), then:
 
-    tar -xzf Frost-Linux-0.4.4-x64.tar.gz
-    cd Frost-Linux-0.4.4-x64
+    tar -xzf Frost-Linux-0.4.5-x64.tar.gz
+    cd Frost-Linux-0.4.5-x64
     ./install.sh
 
 It installs just for you (no root, no .NET needed) into `~/.local/share/frost`, adds Frost to your app launcher and a
@@ -88,7 +87,7 @@ Use the .NET 10 SDK or newer with the .NET 10 runtime for tests.
 Linux: `dotnet test tests/Frost.Linux.Tests` (runs headless) and `packaging/linux/build.sh`, which writes
 `dist/Frost-Linux-<version>-x64.tar.gz`. Run from source: `dotnet run --project src/Frost.Linux`.
 
-The Windows release asset is that same `dist/Frost.exe` renamed to `Frost-Setup-0.4.4.exe` (a file name containing "setup", or the `--install` argument, starts the installer).
+The Windows release asset is that same `dist/Frost.exe` renamed to `Frost-Setup-0.4.5.exe` (a file name containing "setup", or the `--install` argument, starts the installer).
 
 ## Layout
 - `src/Frost.Core` – listing, sorting, search, copy/move/delete (cross-platform, unit tested)
