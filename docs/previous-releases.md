@@ -1,5 +1,8 @@
 # Previous releases
 
+## 0.4.2
+Checksums, "Clean up empty folders" and verified Windows updates. See the [release notes](release-0.4.2.md) and [verification results](verification-0.4.2.md).
+
 ## What's new in 0.4.0 (Windows and Linux)
 - **Picture preview on click.** Click a picture once and a large, correctly rotated preview opens on the right with its details: format, size in pixels and megapixels, dates, and for photos the date taken, camera, lens, exposure, focal length and location (with a Copy button and a "📍 has location" badge), plus the picture's five main colours (click one to copy its hex code). Other files close the pane again unless you pin it with Alt+P. The pane width is resizable and remembered; "Preview pictures on click" in the … menu turns auto-open off.
 - **Quick Look.** Press Space on any file for a floating preview: pictures with zoom and pan, text and code, ZIP contents, folders. Left/Right flip through the folder, Enter opens, Space or Esc closes.

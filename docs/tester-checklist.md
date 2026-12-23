@@ -1,4 +1,4 @@
-### Tester checklist for 0.4.2
+### Tester checklist for 0.4.3
 1. Launch: glass/acrylic background, rounded corners, maximize (edges not cut off), drag window by the tab strip, min/max/close buttons.
 2. Details view: click headers to sort, resize columns, Ctrl/Shift+click selection, file icons correct.
 3. Tiles / Large / Extra large views: scroll a big folder (e.g. C:\Windows\System32), arrow keys, Ctrl+wheel, image thumbnails (look for black or haloed edges).
@@ -10,7 +10,7 @@
 9. Search: type to filter, Enter for recursive search, Esc to cancel.
 10. Sidebar: quick access, pin a folder, drives with usage bars; preview pane (Alt+P) for an image, a .txt and a folder.
 11. Close and reopen: tabs, window size and view restored.
-12. Install: run `Frost-Setup-0.4.2.exe`, Install with defaults -> Frost starts from `%LocalAppData%\Programs\Frost`, Start menu shortcut works, Frost listed in Settings > Apps. Run setup again while Frost is open -> friendly "close Frost" message.
+12. Install: run `Frost-Setup-0.4.3.exe`, Install with defaults -> Frost starts from `%LocalAppData%\Programs\Frost`, Start menu shortcut works, Frost listed in Settings > Apps. Run setup again while Frost is open -> friendly "close Frost" message.
 13. Default file manager: tick it in setup (or accept the first-run question, or use the … menu). Double-click a folder on the desktop, open a drive in This PC, press Win+E -> all open in Frost. Recycle Bin and Control Panel still open in Explorer. An offline `\\server\share` opens Frost with a "Couldn't open" notice (no Frost/Explorer loop). With Files app set as default first, enabling then restoring Frost gives Files back folders and Win+E.
 14. "Restore Explorer as default" in the … menu -> folders, drives and Win+E open in Explorer again.
 15. Uninstall from Settings > Apps -> confirm dialog; shortcuts, the Apps entry and the install folder are gone, Explorer is the default again, `%AppData%\Frost` is still there.
@@ -38,6 +38,8 @@
 37. Checksums: right-click a single file > Checksums…. The dialog shows SHA-256, SHA-1 and MD5. "Copy SHA-256" puts it on the clipboard. "Compare…" and pasting the SHA-256 from a download page (try with spaces or upper case) says "Checksum matches"; changing one character says "does NOT match". Not offered for folders or several files; also in Ctrl+Shift+P as "Checksums of selected file".
 38. Clean up empty folders: in a test folder make `a\b\c` (all empty), `d` (empty) and `e\f` where e holds a file. "…" > Clean up empty folders lists `a` and `d` and `e\f` (only top-most ones), nothing else. Confirm: they go to the Recycle Bin, Ctrl+Z asks to open it. A folder with nothing empty shows "No empty folders in here".
 39. Update safety: an update whose release asset has a missing or malformed SHA-256 digest is now ignored instead of offered (compare with check 16).
-40. On Windows 11, upgrade from 0.4.1 to 0.4.2. Verify startup, shortcuts and retained settings. After publication repeat via the live updater and confirm setup runs only after verification.
+40. On Windows 11, upgrade from 0.4.2 to 0.4.3. Verify startup, shortcuts and retained settings. After publication repeat via the live updater and confirm setup runs only after verification.
 41. On both platforms repeat checks 37 and 38 with a known file and compare all three hashes with independent tools. Deny access to a subfolder and verify its parent stays off the list. Add a file to a proposed folder during confirmation and verify the whole operation cancels. Switch tabs or navigate during scanning and verify nothing moves. Inspect Trash or the Recycle Bin after a successful run.
 42. On Linux, extract the versioned tarball, run `./install.sh --no-default`, launch `frost`, then uninstall and verify removal of the launcher and command.
+43. Glass: on Windows 11, open Frost over a colourful wallpaper and click another window. The background stays blurred and see-through instead of turning solid grey.
+44. Window buttons: only one set of minimize, maximize and close buttons shows at the top right, and all three work. Alt+Space and right-clicking an empty part of the title bar both open the window menu. Alt+F4, snapping to screen edges and minimizing from the taskbar still work.
