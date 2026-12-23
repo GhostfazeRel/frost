@@ -514,6 +514,11 @@
         </Setter>
     </Style>
 
+    <!-- Without this, lists use the Windows default text colour: black, unreadable on the dark glass. -->
+    <Style TargetType="ListBox">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+    </Style>
+
     <!-- ===== plain list row used by the 0.4.0 tool windows ===== -->
     <Style x:Key="PlainRow" TargetType="ListViewItem">
         <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>

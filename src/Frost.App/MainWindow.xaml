@@ -357,7 +357,7 @@
                             </ListBox.ItemsPanel>
                         </ListBox>
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                        <StackPanel x:Name="ListOverlay" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                                     Visibility="{Binding CurrentTab.ShowOverlay, Converter={StaticResource B2V}}">
                             <TextBlock Style="{StaticResource Glyph}" Text="{Binding CurrentTab.OverlayGlyph}" FontSize="44" Foreground="{StaticResource TextTertiaryBrush}"/>
                             <TextBlock Text="{Binding CurrentTab.OverlayText}" Margin="0,12,0,0" Foreground="{StaticResource TextSecondaryBrush}" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="360"/>

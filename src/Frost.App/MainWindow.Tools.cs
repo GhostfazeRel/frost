@@ -67,6 +67,7 @@ public partial class MainWindow
                 _vm.ActiveTab?.NavigateSelect(System.IO.Path.GetDirectoryName(path) ?? t.Path, path);
             };
         }
+        HideFiles(true);
         Space.Visibility = Visibility.Visible;
         Space.Start(_vm, t.Path);
     }
@@ -75,7 +76,14 @@ public partial class MainWindow
     {
         Space.Stop();
         Space.Visibility = Visibility.Collapsed;
+        HideFiles(false);
         FocusList();
+    }
+
+    /// <summary>The space analyzer is see-through, so the files behind it must not be drawn. Opacity, because Visibility is bound to the view mode.</summary>
+    private void HideFiles(bool hide)
+    {
+        foreach (var e in new UIElement[] { DetailsList, IconList, ListOverlay }) e.Opacity = hide ? 0 : 1;
     }
 
     // ---- windows ----
