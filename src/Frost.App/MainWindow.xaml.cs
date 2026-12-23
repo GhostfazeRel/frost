@@ -61,11 +61,27 @@ public partial class MainWindow : Window
         if (s.Maximized) WindowState = WindowState.Maximized;
     }
 
+    private bool _glass;
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e); // raises SourceInitialized: Window_SourceInitialized and WindowChrome's setup run here
+        if (!_glass) return;
+        Backdrop.KeepWhenInactive(this);
+        Backdrop.HideSystemButtons(this);
+    }
+
+    private void ShowWindowMenu()
+    {
+        var p = PointToScreen(new Point(0, 40)); // just below the title bar
+        var dpi = VisualTreeHelper.GetDpi(this);
+        SystemCommands.ShowSystemMenu(this, new Point(p.X / dpi.DpiScaleX, p.Y / dpi.DpiScaleY));
+    }
+
     private void Window_SourceInitialized(object? sender, EventArgs e)
     {
-        bool ok = false;
-        try { ok = Backdrop.TryApply(this, true); } catch { }
-        Root.Background = ok ? (Brush)FindResource("WindowTintBrush") : (Brush)FindResource("FallbackBackgroundBrush");
+        try { _glass = Backdrop.TryApply(this, true); } catch { }
+        Root.Background = _glass ? (Brush)FindResource("WindowTintBrush") : (Brush)FindResource("FallbackBackgroundBrush");
         ApplyMaximizedPadding();
     }
 
@@ -807,6 +823,7 @@ public partial class MainWindow : Window
         else if ((ctrl && !alt && !shift && key == Key.L) || (alt && !ctrl && key == Key.D) || (!ctrl && !alt && !shift && key == Key.F4)) BeginAddressEdit();
         else if (ctrl && !alt && !shift && (key == Key.F || key == Key.E)) { SearchBox.Focus(); SearchBox.SelectAll(); }
         else if (alt && !ctrl && key == Key.P) _vm.PreviewPane = !_vm.PreviewPane;
+        else if (_glass && alt && !ctrl && !shift && key == Key.Space) Dispatcher.BeginInvoke(DispatcherPriority.Input, ShowWindowMenu); // see Backdrop.HideSystemButtons
         else if (ctrl && !alt && !shift && (key == Key.Oem5 || key == Key.OemBackslash)) ToggleSplit();
         else if (!ctrl && !alt && !shift && key == Key.F6 && _vm.SplitOpen) SwitchSide();
         else if (!ctrl && !alt && !shift && key == Key.F5 && _vm.SplitOpen && !inText) CopyToOtherSide(false);
