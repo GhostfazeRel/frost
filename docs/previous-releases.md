@@ -1,5 +1,8 @@
 # Previous releases
 
+## 0.4.3
+Glass that stays see-through when Frost loses focus, and no more doubled window buttons. See the [release notes](release-0.4.3.md).
+
 ## 0.4.2
 Checksums, "Clean up empty folders" and verified Windows updates. See the [release notes](release-0.4.2.md) and [verification results](verification-0.4.2.md).
 
