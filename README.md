@@ -21,8 +21,7 @@ Frost is a file manager for Windows and Linux. Browse folders in tabs, compare t
 - The Windows glass is clearer: much more of what's behind Frost shows through the window, sidebar and file area.
 - Grey text on Windows is a little lighter, so it stays readable on the clearer glass.
 
-[Release notes](docs/release-0.4.5.md) · [Tester checklist]
-(docs/tester-checklist.md) · [Previous releases](docs/previous-releases.md)
+[Release notes](docs/release-0.4.5.md) · [Tester checklist](docs/tester-checklist.md) · [Previous releases](docs/previous-releases.md)
 
 Full Windows 11 validation is still in progress. The examples below use 0.4.5. If the latest published release is older, substitute its version in the filenames and commands.
 
